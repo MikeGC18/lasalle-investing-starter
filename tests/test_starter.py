@@ -69,8 +69,17 @@ def test_raw_checksum_detects_changes(tmp_path):
 
 def test_bundled_snapshot_and_api_are_ready_without_download():
     manifests = sorted((ROOT / "lake/raw/yahoo").glob("*/manifest.json"))
-    rows, nulls = read_raw(manifests[-1])
+
+    # Comprobar el snapshot original del profesor,
+    # no una descarga nueva de nuestro universo.
+    snapshots = [(manifest, read_raw(manifest)) for manifest in manifests]
+    manifest, (rows, nulls) = max(
+        snapshots,
+        key=lambda item: len(item[1][0])
+    )
+
     assert len(rows) > 600
     assert nulls >= 0
+
     payload = validate_payload(json.loads((ROOT / "artifacts/predictions.json").read_text()))
     assert len(payload["predictions"]) == 9

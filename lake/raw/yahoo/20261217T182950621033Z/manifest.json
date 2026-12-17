@@ -1,0 +1,36 @@
+{
+  "source": "Yahoo Finance chart",
+  "files": [
+    {
+      "ticker": "TSLA",
+      "file": "TSLA.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TSLA?interval=1d&period1=1775001600&period2=1792713600",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-17T18:29:50.980667+00:00",
+      "sha256": "d3ec5c6c83bb045b0e5b21d5e3dc47c5927bb52b47e8cd76bbaf90f39a7be2ef",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-10-22"
+    },
+    {
+      "ticker": "1810.HK",
+      "file": "1810.HK.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/1810.HK?interval=1d&period1=1775001600&period2=1792713600",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-17T18:29:51.144208+00:00",
+      "sha256": "efe9cd3207585e2aab70c5f2193d35fe9a9b39c592e60e97f47a97d28168ac95",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-10-22"
+    },
+    {
+      "ticker": "AAPL",
+      "file": "AAPL.json",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&period1=1775001600&period2=1792713600",
+      "provider": "Yahoo Finance chart",
+      "downloaded_at": "2026-12-17T18:29:51.362670+00:00",
+      "sha256": "ba9f1714fb9c937b77948962e321728f1b0f158ac8a632ef33a081ddf426bfd4",
+      "requested_start": "2026-04-01",
+      "requested_end": "2026-10-22"
+    }
+  ],
+  "note": "Snapshot de cierres diarios; acceso web no oficial, sujeto a disponibilidad del proveedor."
+}

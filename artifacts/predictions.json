@@ -1,49 +1,49 @@
 {
-  "student": "Alumno de ejemplo",
-  "generated_at": "2026-10-23T18:36:06.228901+00:00",
+  "student": "Mike Robert Guachamin Cardenas",
+  "generated_at": "2026-12-17T18:33:29.426232+00:00",
   "predictions": [
     {
-      "ticker": "V",
-      "horizon": "1W",
-      "rank": 1
-    },
-    {
       "ticker": "TSLA",
       "horizon": "1W",
-      "rank": 2
+      "rank": 1
     },
     {
       "ticker": "AAPL",
       "horizon": "1W",
-      "rank": 3
-    },
-    {
-      "ticker": "V",
-      "horizon": "1M",
-      "rank": 1
-    },
-    {
-      "ticker": "MSFT",
-      "horizon": "1M",
       "rank": 2
+    },
+    {
+      "ticker": "1810.HK",
+      "horizon": "1W",
+      "rank": 3
     },
     {
       "ticker": "AAPL",
       "horizon": "1M",
-      "rank": 3
-    },
-    {
-      "ticker": "MSFT",
-      "horizon": "3M",
       "rank": 1
     },
     {
       "ticker": "TSLA",
+      "horizon": "1M",
+      "rank": 2
+    },
+    {
+      "ticker": "1810.HK",
+      "horizon": "1M",
+      "rank": 3
+    },
+    {
+      "ticker": "TSLA",
+      "horizon": "3M",
+      "rank": 1
+    },
+    {
+      "ticker": "AAPL",
       "horizon": "3M",
       "rank": 2
     },
     {
-      "ticker": "V",
+      "ticker": "1810.HK",
       "horizon": "3M",
       "rank": 3
     }

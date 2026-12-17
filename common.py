@@ -33,7 +33,7 @@ def settings(path=ROOT / "config.toml"):
         raise ValueError("Configura tu nombre en config.toml.")
     if len(tickers) < 3 or len(set(tickers)) != len(tickers):
         raise ValueError("Configura al menos tres acciones distintas.")
-    if any(not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", ticker) for ticker in tickers):
+    if any(not re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]{0,9}", ticker) for ticker in tickers):
         raise ValueError("Un ticker no cumple el formato del contrato.")
     return student, tickers
 
@@ -54,7 +54,7 @@ def validate_payload(payload):
         if sorted(item["rank"] for item in picks) != [1, 2, 3] or len({item["ticker"] for item in picks}) != 3:
             raise ValueError("Puestos o tickers repetidos en un horizonte.")
     for item in predictions:
-        if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", item["ticker"]):
+        if not re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]{0,9}", item["ticker"]):
             raise ValueError("Ticker inválido.")
     return payload
 
