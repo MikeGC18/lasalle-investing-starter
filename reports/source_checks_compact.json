@@ -1,0 +1,107 @@
+{
+  "period": {
+    "from": "2026-04-01",
+    "to": "2026-10-22"
+  },
+  "tickers": [
+    "TSLA",
+    "AAPL",
+    "1810.HK"
+  ],
+  "results": [
+    {
+      "provider": "Alpha Vantage",
+      "ticker": "TSLA",
+      "http_status": 200,
+      "records_in_requested_period": 62,
+      "first_date": "2026-07-28",
+      "last_date": "2026-10-22",
+      "fields": [
+        "1. open",
+        "2. high",
+        "3. low",
+        "4. close",
+        "5. volume"
+      ],
+      "message": null
+    },
+    {
+      "provider": "FMP",
+      "ticker": "TSLA",
+      "http_status": 200,
+      "records_in_requested_period": 142,
+      "first_date": "2026-04-01",
+      "last_date": "2026-10-22",
+      "fields": [
+        "symbol",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "change",
+        "changePercent",
+        "vwap"
+      ],
+      "message": null
+    },
+    {
+      "provider": "Alpha Vantage",
+      "ticker": "AAPL",
+      "http_status": 200,
+      "records_in_requested_period": 62,
+      "first_date": "2026-07-28",
+      "last_date": "2026-10-22",
+      "fields": [
+        "1. open",
+        "2. high",
+        "3. low",
+        "4. close",
+        "5. volume"
+      ],
+      "message": null
+    },
+    {
+      "provider": "FMP",
+      "ticker": "AAPL",
+      "http_status": 200,
+      "records_in_requested_period": 142,
+      "first_date": "2026-04-01",
+      "last_date": "2026-10-22",
+      "fields": [
+        "symbol",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "change",
+        "changePercent",
+        "vwap"
+      ],
+      "message": null
+    },
+    {
+      "provider": "Alpha Vantage",
+      "ticker": "1810.HK",
+      "http_status": 200,
+      "records_in_requested_period": 0,
+      "first_date": null,
+      "last_date": null,
+      "fields": [],
+      "message": "Invalid API call. Please retry or visit the documentation (https://www.alphavantage.co/documentation/) for TIME_SERIES_DAILY."
+    },
+    {
+      "provider": "FMP",
+      "ticker": "1810.HK",
+      "http_status": 402,
+      "records_in_requested_period": 0,
+      "first_date": null,
+      "last_date": null,
+      "fields": [],
+      "message": "Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+    }
+  ]
+}

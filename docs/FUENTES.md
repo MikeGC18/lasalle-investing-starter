@@ -100,3 +100,55 @@ No se considera demostrada la cobertura de un símbolo por el mero hecho de que 
 - Yahoo Finance: https://finance.yahoo.com/
 - Alpha Vantage: https://www.alphavantage.co/documentation/
 - Financial Modeling Prep: https://site.financialmodelingprep.com/developer/docs
+
+
+## 7. Pruebas empíricas de disponibilidad (17/12/2026)
+
+Se realizaron consultas reales a Alpha Vantage y Financial Modeling Prep (FMP), utilizando credenciales API propias y el periodo comprendido entre el 1 de abril y el 22 de octubre de 2026.
+
+### 7.1 Resultados de Alpha Vantage
+
+Se utilizó el endpoint TIME_SERIES_DAILY.
+
+- TSLA: 62 registros en el periodo, desde 2026-07-28 hasta 2026-10-22.
+- AAPL: 62 registros en el periodo, desde 2026-07-28 hasta 2026-10-22.
+- 1810.HK: la API devolvió "Invalid API call".
+
+La modalidad compact devuelve las últimas 100 observaciones. La modalidad full fue rechazada por requerir un plan Premium.
+
+Los campos observados fueron open, high, low, close y volume.
+
+### 7.2 Resultados de Financial Modeling Prep
+
+Se utilizó el endpoint historical-price-eod/full con filtros de fechas.
+
+- TSLA: 142 registros, desde 2026-04-01 hasta 2026-10-22.
+- AAPL: 142 registros, desde 2026-04-01 hasta 2026-10-22.
+- 1810.HK: HTTP 402. El proveedor indicó que el símbolo no está disponible bajo la suscripción actual para ese endpoint.
+
+Los campos observados incluyen symbol, date, open, high, low, close, volume, change, changePercent y vwap.
+
+### 7.3 Comparación empírica
+
+| Proveedor | TSLA | AAPL | 1810.HK |
+|---|---:|---:|---|
+| Alpha Vantage compact | 62 | 62 | No disponible en la consulta |
+| Alpha Vantage full | Premium | Premium | Premium no comprobado |
+| FMP | 142 | 142 | Restringido por suscripción |
+
+Los resultados corresponden a consultas realizadas el 17/12/2026 y reflejan las condiciones de acceso de las cuentas utilizadas. No deben interpretarse como una ausencia universal de datos de los proveedores.
+
+### 7.4 Evidencias conservadas
+
+- `reports/source_checks_full.json`: primera consulta con Alpha Vantage full y FMP.
+- `reports/source_checks_compact.json`: consulta con Alpha Vantage compact y FMP.
+
+Los informes registran los códigos HTTP, número de registros, fechas disponibles, campos devueltos y mensajes de error. No contienen las claves API.
+
+### 7.5 Decisión sobre la fuente principal
+
+Se mantiene Yahoo Finance como fuente utilizada en el Data Lake porque permitió obtener datos diarios de los tres instrumentos seleccionados y construir un snapshot común reproducible.
+
+FMP demostró cobertura completa del periodo para TSLA y AAPL, pero el acceso actual no permitió consultar 1810.HK. Alpha Vantage permitió consultas parciales para TSLA y AAPL, pero no el histórico completo con el plan utilizado y rechazó la consulta de 1810.HK.
+
+Por tanto, Yahoo Finance resulta la opción más adecuada para el universo y las condiciones concretas de este proyecto, aunque su acceso no oficial debe considerarse una limitación.

@@ -1,0 +1,95 @@
+{
+  "period": {
+    "from": "2026-04-01",
+    "to": "2026-10-22"
+  },
+  "tickers": [
+    "TSLA",
+    "AAPL",
+    "1810.HK"
+  ],
+  "results": [
+    {
+      "provider": "Alpha Vantage",
+      "ticker": "TSLA",
+      "http_status": 200,
+      "records_in_requested_period": 0,
+      "first_date": null,
+      "last_date": null,
+      "fields": [],
+      "message": "Thank you for using Alpha Vantage! The outputsize=full parameter value is a premium feature for the TIME_SERIES_DAILY endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium features"
+    },
+    {
+      "provider": "FMP",
+      "ticker": "TSLA",
+      "http_status": 200,
+      "records_in_requested_period": 142,
+      "first_date": "2026-04-01",
+      "last_date": "2026-10-22",
+      "fields": [
+        "symbol",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "change",
+        "changePercent",
+        "vwap"
+      ],
+      "message": null
+    },
+    {
+      "provider": "Alpha Vantage",
+      "ticker": "AAPL",
+      "http_status": 200,
+      "records_in_requested_period": 0,
+      "first_date": null,
+      "last_date": null,
+      "fields": [],
+      "message": "Thank you for using Alpha Vantage! The outputsize=full parameter value is a premium feature for the TIME_SERIES_DAILY endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium features"
+    },
+    {
+      "provider": "FMP",
+      "ticker": "AAPL",
+      "http_status": 200,
+      "records_in_requested_period": 142,
+      "first_date": "2026-04-01",
+      "last_date": "2026-10-22",
+      "fields": [
+        "symbol",
+        "date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "change",
+        "changePercent",
+        "vwap"
+      ],
+      "message": null
+    },
+    {
+      "provider": "Alpha Vantage",
+      "ticker": "1810.HK",
+      "http_status": 200,
+      "records_in_requested_period": 0,
+      "first_date": null,
+      "last_date": null,
+      "fields": [],
+      "message": "Thank you for using Alpha Vantage! The outputsize=full parameter value is a premium feature for the TIME_SERIES_DAILY endpoint. You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to instantly unlock all premium features"
+    },
+    {
+      "provider": "FMP",
+      "ticker": "1810.HK",
+      "http_status": 402,
+      "records_in_requested_period": 0,
+      "first_date": null,
+      "last_date": null,
+      "fields": [],
+      "message": "HTTP error"
+    }
+  ]
+}
