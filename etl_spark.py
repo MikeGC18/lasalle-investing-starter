@@ -20,10 +20,46 @@ def run():
     spark.sparkContext.setLogLevel("ERROR")
     try:
         prices = spark.createDataFrame(rows).withColumn("date", F.to_date("date"))
-        if prices.groupBy("ticker", "date").count().filter("count > 1").count():
+        duplicate_keys = (
+            prices.groupBy("ticker", "date")
+            .count()
+            .filter("count > 1")
+            .count()
+        )
+        if duplicate_keys > 0:
             raise ValueError("Claves duplicadas.")
-        if prices.filter(F.col("date").isNull() | F.col("close").isNull() | (F.col("close") <= 0)).count():
-            raise ValueError("Fechas o precios inválidos.")
+
+        invalid_rows = prices.filter(
+            F.col("date").isNull()
+            | F.col("close").isNull()
+            | (F.col("close") <= 0)
+        ).count()
+
+        if invalid_rows > 0:
+            raise ValueError("Fechas o precios inválidos.") 
+        coverage = (
+            prices.groupBy("ticker")
+            .agg(
+                F.count("*").alias("sessions"),
+                F.min("date").alias("first_date"),
+                F.max("date").alias("last_date")
+            )
+            .orderBy("ticker")
+        )
+
+        coverage_data = []
+        for row in coverage.collect():
+            item = row.asDict()
+            item["first_date"] = item["first_date"].isoformat()
+            item["last_date"] = item["last_date"].isoformat()
+            coverage_data.append(item)
+
+        insufficient_history = coverage.filter(
+            F.col("sessions") < 61
+        ).count()
+
+        if insufficient_history > 0:
+            raise ValueError("Una o más empresas tienen menos de 61 sesiones.")
         ordered = Window.partitionBy("ticker").orderBy("date")
         rolling = ordered.rowsBetween(-19, 0)
         frame = prices.withColumn("daily_return", F.col("close") / F.lag("close", 1).over(ordered) - 1)
@@ -52,11 +88,35 @@ def run():
             item["snapshot_date"] = item["snapshot_date"].isoformat()
             output.append(item)
         write_csv(ROOT / "lake/curated/features.csv", output)
-        save_json(ROOT / "reports/quality.json", {"engine": "pyspark", "generated_at": utc_now(),
-                  "read": len(rows) + nulls, "rejected_null_close": nulls, "clean": count,
-                  "companies": len(output), "snapshot_date": output[0]["snapshot_date"],
-                  "source_manifest": str(manifests[-1].relative_to(ROOT)), "parquet_reread": count})
-        print(json.dumps({"engine": "pyspark", "prices": count, "companies": len(output), "parquet_reread": count}))
+        quality_report = {
+            "engine": "pyspark",
+            "generated_at": utc_now(),
+            "source_manifest": str(manifests[-1].relative_to(ROOT)),
+
+            "records": {
+                "read": len(rows) + nulls,
+                "rejected_null_close": nulls,
+                "invalid_rows": invalid_rows,
+                "duplicate_keys": duplicate_keys,
+                "clean": count,
+                "parquet_reread": count
+            },
+
+            "coverage": coverage_data,
+
+            "validations": {
+                "no_duplicate_keys": duplicate_keys == 0,
+                "no_invalid_rows": invalid_rows == 0,
+                "minimum_61_sessions": insufficient_history == 0,
+                "same_snapshot_date": features.select("snapshot_date").distinct().count() == 1,
+                "parquet_reread_matches": count == len(rows)
+            },
+
+            "companies": len(output),
+            "snapshot_date": output[0]["snapshot_date"]
+        }
+
+        save_json(ROOT / "reports/quality.json", quality_report)
     finally:
         spark.stop()
 

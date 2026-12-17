@@ -1,11 +1,42 @@
 {
   "engine": "pyspark",
-  "generated_at": "2026-12-17T18:44:20.471084+00:00",
-  "read": 422,
-  "rejected_null_close": 0,
-  "clean": 422,
-  "companies": 3,
-  "snapshot_date": "2026-10-22",
+  "generated_at": "2026-12-17T19:08:21.916521+00:00",
   "source_manifest": "lake/raw/yahoo/20261217T182950621033Z/manifest.json",
-  "parquet_reread": 422
+  "records": {
+    "read": 422,
+    "rejected_null_close": 0,
+    "invalid_rows": 0,
+    "duplicate_keys": 0,
+    "clean": 422,
+    "parquet_reread": 422
+  },
+  "coverage": [
+    {
+      "ticker": "1810.HK",
+      "sessions": 138,
+      "first_date": "2026-04-01",
+      "last_date": "2026-10-22"
+    },
+    {
+      "ticker": "AAPL",
+      "sessions": 142,
+      "first_date": "2026-04-01",
+      "last_date": "2026-10-22"
+    },
+    {
+      "ticker": "TSLA",
+      "sessions": 142,
+      "first_date": "2026-04-01",
+      "last_date": "2026-10-22"
+    }
+  ],
+  "validations": {
+    "no_duplicate_keys": true,
+    "no_invalid_rows": true,
+    "minimum_61_sessions": true,
+    "same_snapshot_date": true,
+    "parquet_reread_matches": true
+  },
+  "companies": 3,
+  "snapshot_date": "2026-10-22"
 }
