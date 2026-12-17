@@ -1,4 +1,4 @@
-# Guía de ejecución y entrega — LaSalle Investing RA1
+﻿# Guía de ejecución y entrega — LaSalle Investing RA1
 
 ## 1. Descripción del proyecto
 
@@ -222,3 +222,47 @@ Después de la prueba se verificó el estado real del Data Lake:
 - Fecha de snapshot: 2026-10-22.
 
 Los recuentos y la fecha se mantuvieron sin cambios. La prueba demuestra la detección de alteraciones RAW y la conservación del artefacto anterior; no simula un fallo durante la escritura de Parquet por Spark.
+
+## 12. Despliegue externo de la API mediante HTTPS
+
+La API se ha desplegado en Render mediante un servicio web basado en Docker, conectado al repositorio GitHub del proyecto.
+
+**Configuración del despliegue:**
+
+- Plataforma: Render.
+- Repositorio: `MikeGC18/lasalle-investing-starter`.
+- Rama: `main`.
+- Entorno: Docker.
+- Plan: Free.
+- Puerto de servicio: 8000.
+- Imagen construida a partir del `Dockerfile` del repositorio.
+
+**URL pública:**
+
+https://lasalle-investing-starter-n2wb.onrender.com
+
+**Endpoints publicados:**
+
+- `/api/health`: devuelve el estado de la API, el estudiante y la fecha de generación.
+- `/api/predictions`: devuelve las nueve selecciones publicadas para los horizontes 1W, 1M y 3M.
+
+**Pruebas realizadas:**
+
+| Comprobación | Resultado |
+|---|---|
+| Despliegue del servicio | Correcto |
+| Acceso mediante HTTPS | Correcto |
+| Endpoint `/api/health` | Respuesta correcta |
+| Endpoint `/api/predictions` | Nueve selecciones disponibles |
+| Acceso desde un móvil mediante datos móviles | Correcto |
+| Reinicio manual del servicio en Render | Correcto |
+| Conservación de las nueve selecciones tras el reinicio | Correcto |
+| Conservación de `generated_at` tras el reinicio | Correcto |
+
+Tras el reinicio manual del servicio, el endpoint `/api/predictions` siguió devolviendo las mismas nueve selecciones y el mismo valor de `generated_at`: `2026-12-17T18:33:29.426232+00:00`.
+
+**Consideración sobre persistencia:** el servicio utiliza el plan gratuito de Render, que no dispone de disco persistente. El artefacto `artifacts/predictions.json` está incluido en la imagen Docker construida desde el repositorio. La prueba demuestra que el resultado incluido en esa imagen sigue disponible después de reiniciar el servicio. No demuestra persistencia de archivos modificados durante la ejecución ni de cambios realizados en el sistema de archivos efímero.
+
+
+
+
