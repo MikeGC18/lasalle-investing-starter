@@ -83,3 +83,29 @@ def test_bundled_snapshot_and_api_are_ready_without_download():
 
     payload = validate_payload(json.loads((ROOT / "artifacts/predictions.json").read_text()))
     assert len(payload["predictions"]) == 9
+
+def test_controlled_failure_preserves_raw_and_previous_artifact(tmp_path):
+    raw = tmp_path / "TSLA.json"
+    original_content = b'{"prices": [100, 101, 102]}'
+    raw.write_bytes(original_content)
+
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({
+        "files": [{
+            "file": raw.name,
+            "ticker": "TSLA",
+            "sha256": hashlib.sha256(original_content).hexdigest()
+        }]
+    }))
+
+    artifact = tmp_path / "predictions.json"
+    previous_artifact = '{"previous": true}'
+    artifact.write_text(previous_artifact)
+
+    raw.write_bytes(b'{"prices": [100, 999, 102]}')
+
+    with pytest.raises(ValueError, match="raw ha cambiado"):
+        read_raw(manifest)
+
+    assert raw.read_bytes() == b'{"prices": [100, 999, 102]}'
+    assert artifact.read_text() == previous_artifact
