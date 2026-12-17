@@ -1,0 +1,24 @@
+{
+  "period": "2026-10",
+  "repetitions": 5,
+  "records": 46,
+  "partitioned_seconds": [
+    1.765900253001746,
+    1.5416710909994435,
+    1.5995343800022965,
+    1.4576027729999623,
+    1.4099062399982358
+  ],
+  "unpartitioned_seconds": [
+    0.7471923020020768,
+    0.9578846149997844,
+    0.6500859189982293,
+    0.5773083150015736,
+    0.5560201359985513
+  ],
+  "partitioned_median_seconds": 1.5416710909994435,
+  "unpartitioned_median_seconds": 0.6500859189982293,
+  "results_equivalent": true,
+  "environment": "Apache Spark 3.5.6, local[2]",
+  "note": "Tiempos orientativos; pueden verse afectados por la caché y el tamaño reducido del snapshot."
+}

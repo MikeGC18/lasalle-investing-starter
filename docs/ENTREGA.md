@@ -178,3 +178,28 @@ El manifiesto y los hashes SHA-256 permiten verificar que los ficheros originale
 La ejecución repetida del ETL permite comprobar la estabilidad de los recuentos y la relectura de Parquet.
 
 La primera versión de los resultados debe conservarse como referencia para las siguientes fases del proyecto.   
+
+## Benchmark de particionado
+
+Se comparó la lectura de los datos de octubre de 2026 con dos estructuras:
+- Datos Parquet particionados por año y mes.
+- Datos Parquet sin particionar.
+
+La prueba se ejecutó con Apache Spark 3.5.6 en modo `local[2]`, realizando cinco repeticiones sobre los mismos datos.
+
+**Resultados:**
+- Registros recuperados: 46.
+- Mediana con particionado: 1,542 segundos.
+- Mediana sin particionado: 0,650 segundos.
+- Resultados equivalentes: sí.
+
+En este snapshot reducido, la lectura sin particionar fue más rápida. Por tanto, no se afirma que el particionado haya mejorado el tiempo de consulta en esta prueba. Se mantiene la partición por año y mes por su utilidad para organizar los datos y facilitar consultas selectivas a mayor escala.
+
+Los tiempos son orientativos y pueden verse afectados por la caché y el reducido volumen de datos.
+
+El resultado detallado se conserva en `reports/partition_benchmark.json`.
+
+El proceso se reproduce mediante:
+
+```powershell
+docker compose run --rm --entrypoint /opt/spark/bin/spark-submit etl --master local[2] /workspace/scripts/benchmark_partitions.py
