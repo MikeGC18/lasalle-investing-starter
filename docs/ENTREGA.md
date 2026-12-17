@@ -203,3 +203,22 @@ El proceso se reproduce mediante:
 
 ```powershell
 docker compose run --rm --entrypoint /opt/spark/bin/spark-submit etl --master local[2] /workspace/scripts/benchmark_partitions.py
+```
+
+## Prueba de fallo controlado y conservación
+
+Se ejecutó la prueba automatizada:
+
+`uv run pytest -v -k controlled_failure`
+
+Resultado: 1 prueba superada.
+
+La prueba utiliza archivos temporales para simular una modificación de un fichero RAW. El control SHA-256 detecta la alteración y rechaza su lectura. También se comprueba que el artefacto publicado anteriormente permanece intacto.
+
+Después de la prueba se verificó el estado real del Data Lake:
+
+- Registros CLEAN: 422.
+- Registros Parquet releídos: 422.
+- Fecha de snapshot: 2026-10-22.
+
+Los recuentos y la fecha se mantuvieron sin cambios. La prueba demuestra la detección de alteraciones RAW y la conservación del artefacto anterior; no simula un fallo durante la escritura de Parquet por Spark.
